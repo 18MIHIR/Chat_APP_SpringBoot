@@ -4,7 +4,7 @@ A Spring Boot REST API that powers an AI chat assistant using Google's Gemini AP
 
 ## Project Overview
 
-This project implements **Phase 1** of a multi-version chat platform. Version 1 focuses on a clean REST API that accepts user messages, builds a tutor-style prompt, calls Gemini, and returns the AI response with a timestamp.
+This project implements **Phase 2** of a multi-version chat platform. Phase 1 delivered a clean REST API for single-message chat, and Phase 2 adds conversation-based history so prompts and responses are stored and can be listed through dedicated endpoints.
 
 ## Tech Stack
 
@@ -42,7 +42,7 @@ Client (Postman / Frontend)
   ChatResponse              { response, timestamp }
 ```
 
-## API Endpoint
+## API Endpoints
 
 ### POST `/api/chat`
 
@@ -79,6 +79,39 @@ Client (Postman / Frontend)
   "message": "Invalid Gemini API key",
   "timestamp": "2026-07-13T15:30:00Z"
 }
+```
+
+### POST `/api/conversations`
+
+**Request**
+```json
+{
+  "title": "Java Basics"
+}
+```
+
+**Success Response (201)**
+```json
+{
+  "id": 1,
+  "title": "Java Basics",
+  "createdAt": "2026-07-13T15:00:00Z",
+  "updatedAt": "2026-07-13T15:00:00Z"
+}
+```
+
+### GET `/api/conversations`
+
+**Success Response (200)**
+```json
+[
+  {
+    "id": 1,
+    "title": "Java Basics",
+    "createdAt": "2026-07-13T15:00:00Z",
+    "updatedAt": "2026-07-13T15:00:00Z"
+  }
+]
 ```
 
 ## How to Run
@@ -137,15 +170,24 @@ Client (Postman / Frontend)
 src/main/java/com/aichat/
 ├── AiChatApplication.java
 ├── controller/
-│   └── ChatController.java
+│   ├── ChatController.java
+│   └── ConversationController.java
 ├── service/
 │   ├── ChatService.java
+│   ├── ConversationService.java
 │   └── GeminiService.java
 ├── dto/
 │   ├── ChatRequest.java
 │   ├── ChatResponse.java
+│   ├── ConversationRequest.java
 │   ├── GeminiRequest.java
 │   └── GeminiResponse.java
+├── model/
+│   ├── ChatMessage.java
+│   └── Conversation.java
+├── repository/
+│   ├── ChatMessageRepository.java
+│   └── ConversationRepository.java
 ├── config/
 │   └── GeminiConfig.java
 ├── exception/
