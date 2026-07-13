@@ -27,9 +27,7 @@ public class ChatService {
         String prompt = promptBuilder.build(request.getMessage());
         String aiResponse = geminiService.generateResponse(prompt);
 
-        Conversation conversation = conversationRepository.findAll().stream()
-                .findFirst()
-                .orElseGet(() -> conversationRepository.save(Conversation.builder().title("New Conversation").build()));
+        Conversation conversation = resolveConversation(request.getConversationId());
 
         ChatMessage chatMessage = ChatMessage.builder()
                 .prompt(request.getMessage())
@@ -42,5 +40,16 @@ public class ChatService {
                 .response(aiResponse)
                 .timestamp(Instant.now())
                 .build();
+    }
+
+    private Conversation resolveConversation(Long conversationId) {
+        if (conversationId == null) {
+            return conversationRepository.findAll().stream()
+                    .findFirst()
+                    .orElseGet(() -> conversationRepository.save(Conversation.builder().title("New Conversation").build()));
+        }
+
+        return conversationRepository.findById(conversationId)
+                .orElseGet(() -> conversationRepository.save(Conversation.builder().id(conversationId).title("Conversation " + conversationId).build()));
     }
 }
