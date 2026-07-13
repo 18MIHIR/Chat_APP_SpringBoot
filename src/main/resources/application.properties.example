@@ -1,0 +1,8 @@
+# Server
+server.port=8080
+
+# Gemini API — copy this file to application.properties or set GEMINI_API_KEY env var
+gemini.api-key=${GEMINI_API_KEY:your-api-key-here}
+gemini.base-url=https://generativelanguage.googleapis.com/v1beta
+gemini.model=gemini-2.0-flash
+gemini.timeout-seconds=30
