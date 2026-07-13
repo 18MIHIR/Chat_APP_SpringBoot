@@ -13,6 +13,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import java.time.Instant;
 import java.util.List;
 
+import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -63,5 +64,21 @@ class ConversationControllerTest {
         mockMvc.perform(get("/api/conversations"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].title").value("Spring Boot"));
+    }
+
+    @Test
+    void getConversation_returnsConversationWithMessages() throws Exception {
+        Conversation conversation = new Conversation();
+        conversation.setId(3L);
+        conversation.setTitle("Java Basics");
+        conversation.setCreatedAt(Instant.parse("2026-07-13T15:00:00Z"));
+        conversation.setUpdatedAt(conversation.getCreatedAt());
+
+        when(conversationService.getConversation(anyLong())).thenReturn(conversation);
+
+        mockMvc.perform(get("/api/conversations/3"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value(3))
+                .andExpect(jsonPath("$.title").value("Java Basics"));
     }
 }

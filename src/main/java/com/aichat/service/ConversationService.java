@@ -22,4 +22,9 @@ public class ConversationService {
     public List<Conversation> listConversations() {
         return conversationRepository.findAllByOrderByUpdatedAtDesc();
     }
+
+    public Conversation getConversation(Long id) {
+        return conversationRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Conversation not found"));
+    }
 }
